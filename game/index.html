@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="lantern-badge" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p>spot the difference</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-label="Game status">
+      <div class="hud-card" id="hud-level">
+        <span class="hud-label">Scene</span>
+        <strong id="level-name">Dawn Garden</strong>
+        <small id="level-count">1 of 5</small>
+      </div>
+      <div class="hud-card" id="hud-remaining">
+        <span class="hud-label">Still hiding</span>
+        <strong><span id="remaining-count">7</span> left</strong>
+        <div id="found-dots" aria-hidden="true"></div>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Found</span>
+        <strong id="found-count">0 / 7</strong>
+        <small id="mistake-count">0 mistakes</small>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Score</span>
+        <strong id="score-count">0</strong>
+        <small id="best-count">best 0</small>
+      </div>
+      <div class="hud-card" id="hud-timer">
+        <span class="hud-label">Lantern time</span>
+        <strong id="time-count">3:00</strong>
+        <div id="time-track"><div id="time-bar"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="stage">
+    <figure class="panel-wrap" id="wrap-left">
+      <figcaption><span class="panel-tag">Picture A</span><span class="panel-hint">click a difference</span></figcaption>
+      <canvas id="panel-left" width="1120" height="840" tabindex="0" aria-label="Left picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel-wrap" id="wrap-right">
+      <figcaption><span class="panel-tag">Picture B</span><span class="panel-hint">same scene, quietly changed</span></figcaption>
+      <canvas id="panel-right" width="1120" height="840" tabindex="0" aria-label="Right picture. Click a difference, or use arrow keys and Enter."></canvas>
+    </figure>
+
+    <div id="overlay">
+      <div id="overlay-card">
+        <p id="overlay-kicker">A quiet little hunt</p>
+        <h2 id="overlay-title">Two pictures.<br>One is lying.</h2>
+        <p id="overlay-text">Study both lanterns' pictures side by side and ring every
+          difference you can find — a missing cloud, a recoloured sail, a bell that
+          vanished. Wrong guesses cost time, so look twice, click once.</p>
+        <div id="difficulty-row" role="group" aria-label="Difficulty">
+          <button type="button" class="diff-btn" data-diff="relaxed">Relaxed<small>more time · 5 hints</small></button>
+          <button type="button" class="diff-btn selected" data-diff="classic">Classic<small>balanced · 3 hints</small></button>
+          <button type="button" class="diff-btn" data-diff="sharp">Sharp-eye<small>fast clock · 1 hint</small></button>
+        </div>
+        <button type="button" id="overlay-action">Light the lanterns</button>
+        <p id="overlay-keys">Mouse click · Arrows/WASD + Enter · Tab switches picture · H hint · P pause · R restart</p>
+      </div>
+    </div>
+
+    <div id="toast" aria-live="polite"></div>
+  </section>
+
+  <footer id="controls">
+    <nav id="scene-chips" aria-label="Scenes"></nav>
+    <div id="buttons">
+      <button type="button" id="btn-hint">Hint <span id="hint-count">×3</span></button>
+      <button type="button" id="btn-pause">Pause</button>
+      <button type="button" id="btn-restart">Restart scene</button>
+      <button type="button" id="btn-sound">Sound on</button>
+      <button type="button" id="btn-menu">Menu</button>
+    </div>
+    <p id="howto">Ring a difference on either picture. Found rings appear on both.
+      Hints pulse around one hiding spot but cost points.</p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
